@@ -1,0 +1,11 @@
+.wrapper {
+    @apply relative w-full h-screen flex;
+
+    .middleWrapper {
+        @apply relative flex flex-col w-full h-screen ;
+
+        .contentContainer {
+            @apply container mx-auto px-2 h-full ;
+        }
+    }
+}

@@ -1,0 +1,19 @@
+.wrapper {
+  @apply relative flex flex-col overflow-hidden  h-full border;
+  .top {
+    @apply relative overflow-hidden h-[50px] w-full flex justify-between items-center border-b-2 ;
+    .logo {
+      @apply flex items-center w-[100px] h-[20px] ;
+    }
+    .toggleMenu {
+        @apply flex items-center w-[20px] h-[20px] cursor-pointer ;
+    }
+  }
+  .center {
+    @apply relative h-full w-full flex flex-col items-center gap-[10px] overflow-hidden;
+  }
+
+  .bottom {
+    @apply w-full h-[50px] border-t-2 ;
+  }
+}
