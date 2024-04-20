@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import { ReduxProvider } from "@/redux/ReduxProvider";
 import { ProvidersConfig, ThemeProvider } from "@/providers";
 import '../styles/globals.css'
+import { ContentA } from "@/components/dashboard";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -17,7 +18,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" dir="ltr" >
       <body className={inter.className}>
         <ThemeProvider
           attribute="class"
@@ -27,7 +28,7 @@ export default function RootLayout({
         >
           <ReduxProvider>
             <ProvidersConfig>
-              {children}
+              <ContentA>{children}</ContentA>
             </ProvidersConfig>
           </ReduxProvider>
         </ThemeProvider>

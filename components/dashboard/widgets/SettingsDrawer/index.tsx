@@ -21,10 +21,9 @@ interface ComponentsProps {
 }
 
 export const SettingsDrawer: React.FC<ComponentsProps> = ({ text, icon }) => {
-  const isTabletOrMobile = useMediaQuery({ maxWidth: 1224 })
 
   return (
-    <Drawer direction="right" snapPoints={isTabletOrMobile ? [1] : [.5]} >
+    <Drawer snapPoints={[.8]} >
       <DrawerTrigger asChild>
         {/* <Button variant="outline">Open Drawer</Button> */}
         <Button variant="ghost">
@@ -33,7 +32,7 @@ export const SettingsDrawer: React.FC<ComponentsProps> = ({ text, icon }) => {
         </Button>
       </DrawerTrigger>
       <DrawerContent>
-        <div className="mx-auto w-[40%] h-screen max-w-sm">
+        <div className="mx-auto w-full h-screen">
           <DrawerHeader>
             <DrawerTitle>Theme Settings</DrawerTitle>
             <DrawerDescription>Set & save your personal theme Settings.</DrawerDescription>

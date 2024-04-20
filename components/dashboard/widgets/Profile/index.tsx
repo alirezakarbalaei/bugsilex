@@ -13,10 +13,11 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { AiOutlineMenu, AiOutlineSearch, AiOutlineBell, AiOutlineUser } from "react-icons/ai";
-import { FaWpforms, FaCcAmazonPay, FaEye, FaUserGear   } from "react-icons/fa6";
+import { AiOutlineUser } from "react-icons/ai";
+import { FaWpforms, FaCcAmazonPay, FaEye, FaUserGear } from "react-icons/fa6";
+import { MdExitToApp } from "react-icons/md";
 import styles from './Profile.module.scss'
-import { SettingsDrawer } from "../SettingsDrawer";
+import Image from "next/image";
 
 export function Profile() {
   return (
@@ -26,8 +27,14 @@ export function Profile() {
           <AiOutlineUser size={25} />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-56">
-        <DropdownMenuLabel>My Account</DropdownMenuLabel>
+      <DropdownMenuContent className="w-56" align="end" >
+        <div className="w-full rtl:flex rtl:flex-row-reverse ltr:flex gap-2 items-center " >
+          <Image src='/assets/users/1.jpg' alt="user" width={60} height={60}  className="relative overflow-hidden rounded-full  max-[60px] max-h-[60px]" />
+          <div className="flex flex-col gap-1" >
+            <h1>user one</h1>
+            <sub>web developer</sub>
+          </div>
+        </div>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuSub>
@@ -37,13 +44,13 @@ export function Profile() {
                 <DropdownMenuItem className={styles.dropdownItem} >
                   Edit
                   <DropdownMenuShortcut>
-                  <FaWpforms size={22} />
+                    <FaWpforms size={22} />
                   </DropdownMenuShortcut>
                 </DropdownMenuItem>
                 <DropdownMenuItem className={styles.dropdownItem} >
                   View
                   <DropdownMenuShortcut>
-                  <FaEye size={22} />
+                    <FaEye size={22} />
                   </DropdownMenuShortcut>
                 </DropdownMenuItem>
               </DropdownMenuSubContent>
@@ -65,8 +72,6 @@ export function Profile() {
               <DropdownMenuSubContent>
                 <DropdownMenuItem className={styles.dropdownItem} >Email</DropdownMenuItem>
                 <DropdownMenuItem className={styles.dropdownItem} >Message</DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem className={styles.dropdownItem} >More...</DropdownMenuItem>
               </DropdownMenuSubContent>
             </DropdownMenuPortal>
           </DropdownMenuSub>
@@ -78,9 +83,11 @@ export function Profile() {
         <DropdownMenuSeparator />
         <DropdownMenuItem className={styles.dropdownItem} >
           Log out
-          <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
+          <DropdownMenuShortcut>
+          <MdExitToApp size={22} />
+          </DropdownMenuShortcut>
         </DropdownMenuItem>
       </DropdownMenuContent>
-    </DropdownMenu>
+    </DropdownMenu >
   )
 }
