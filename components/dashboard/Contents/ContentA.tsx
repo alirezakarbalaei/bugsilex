@@ -1,7 +1,7 @@
 "use client"
 import { FC, ReactNode, useEffect } from 'react';
 import styles from './ContentA.module.scss'
-import { TopBarA, BottomBarA, SideBarA } from '@/components/adminpanel'
+import { TopBarA, BottomBarA, SideBarA } from '@/components/dashboard'
 import { useSession } from 'next-auth/react';
 
 
